@@ -24,6 +24,7 @@ const postoGraduacaoSelect = document.getElementById('postoGraduacao');
 const reRgInput = document.getElementById('reRg');
 const statusSelect = document.getElementById('status');
 const reportBtn = document.getElementById('reportBtn');
+const nightModeToggle = document.getElementById('nightModeToggle');
 
 let allRecords = {};
 let pendingFormData = null;
@@ -33,10 +34,14 @@ tipoSelect.addEventListener('change', (e) => {
     if (e.target.value === 'Militar') {
         postoGraduacaoGroup.style.display = 'block';
         postoGraduacaoSelect.required = true;
+        // Auto-set status to Autorizado for Militar
+        statusSelect.value = 'Autorizado';
     } else {
         postoGraduacaoGroup.style.display = 'none';
         postoGraduacaoSelect.required = false;
         postoGraduacaoSelect.value = '';
+        // Reset status selection for Civil
+        statusSelect.value = '';
     }
 });
 
@@ -53,6 +58,20 @@ reRgInput.addEventListener('blur', () => {
     if (existingRecord) {
         showExistingRecordModal(existingRecord);
     }
+});
+
+// Night mode functionality
+const savedNightMode = localStorage.getItem('nightMode') === 'true';
+if (savedNightMode) {
+    document.body.classList.add('night-mode');
+    nightModeToggle.textContent = '☀️';
+}
+
+nightModeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('night-mode');
+    const isNightMode = document.body.classList.contains('night-mode');
+    nightModeToggle.textContent = isNightMode ? '☀️' : '🌙';
+    localStorage.setItem('nightMode', isNightMode);
 });
 
 // Report functionality
@@ -125,6 +144,7 @@ function showExistingRecordModal(record) {
                 <div><strong>Tipo:</strong> ${record.tipo}</div>
                 ${record.postoGraduacao ? `<div><strong>Posto/Graduação:</strong> ${record.postoGraduacao}</div>` : ''}
                 <div><strong>RE/RG:</strong> ${record.reRg}</div>
+                ${record.nomeCompleto ? `<div><strong>Nome Completo:</strong> ${record.nomeCompleto}</div>` : ''}
                 <div><strong>Unidade:</strong> ${record.unidade}</div>
                 <div><strong>Telefone:</strong> ${record.telefone}</div>
             </div>
@@ -159,6 +179,10 @@ function fillFormWithRecord(record) {
     
     if (record.postoGraduacao) {
         document.getElementById('postoGraduacao').value = record.postoGraduacao;
+    }
+    
+    if (record.nomeCompleto) {
+        document.getElementById('nomeCompleto').value = record.nomeCompleto;
     }
     
     document.getElementById('unidade').value = record.unidade;
@@ -327,6 +351,7 @@ function generatePDF(records, startDate, endDate) {
                         <th>Tipo</th>
                         <th>Posto/Grad.</th>
                         <th>RE/RG</th>
+                        <th>Nome Completo</th>
                         <th>Unidade</th>
                         <th>Destino</th>
                         <th>Telefone</th>
@@ -344,6 +369,7 @@ function generatePDF(records, startDate, endDate) {
                 <td>${record.tipo}</td>
                 <td>${record.postoGraduacao || '-'}</td>
                 <td>${record.reRg}</td>
+                <td>${record.nomeCompleto || '-'}</td>
                 <td>${record.unidade}</td>
                 <td>${record.destino}</td>
                 <td>${record.telefone}</td>
@@ -379,6 +405,7 @@ form.addEventListener('submit', async (e) => {
     const formData = {
         tipo: document.getElementById('tipo').value,
         reRg: document.getElementById('reRg').value,
+        nomeCompleto: document.getElementById('nomeCompleto').value,
         unidade: document.getElementById('unidade').value,
         destino: document.getElementById('destino').value,
         telefone: document.getElementById('telefone').value,
@@ -535,6 +562,7 @@ onValue(ref(database, 'acessos'), (snapshot) => {
             </div>
             <div class="record-details">
                 <div><strong>RE/RG:</strong> ${latestRecord.reRg}</div>
+                ${latestRecord.nomeCompleto ? `<div><strong>Nome:</strong> ${latestRecord.nomeCompleto}</div>` : ''}
                 <div><strong>Unidade:</strong> ${latestRecord.unidade}</div>
                 <div><strong>Destino:</strong> ${latestRecord.destino}</div>
                 <div><strong>Telefone:</strong> ${latestRecord.telefone}</div>

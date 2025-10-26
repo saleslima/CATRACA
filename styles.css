@@ -24,6 +24,7 @@ header {
     color: white;
     padding: 30px;
     text-align: center;
+    position: relative;
 }
 
 .header-logo {
@@ -327,4 +328,152 @@ form {
     .record-item .record-details {
         grid-template-columns: 1fr;
     }
+}
+
+/* Night mode styles */
+body.night-mode {
+    background-color: #1a1a1a;
+}
+
+body.night-mode .container {
+    background: #2d2d2d;
+}
+
+body.night-mode header {
+    background: #0a0a0a;
+}
+
+body.night-mode form {
+    background: #2d2d2d;
+}
+
+body.night-mode .form-group label {
+    color: #e0e0e0;
+}
+
+body.night-mode .form-group input,
+body.night-mode .form-group select,
+body.night-mode .form-group textarea {
+    background: #1a1a1a;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+body.night-mode .form-group input[readonly] {
+    background-color: #333;
+    color: #999;
+}
+
+body.night-mode .records-section {
+    background: #2d2d2d;
+    border-top-color: #444;
+}
+
+body.night-mode .records-section h2 {
+    color: #e0e0e0;
+}
+
+body.night-mode .record-item {
+    background: #1a1a1a;
+    border-color: #444;
+}
+
+body.night-mode .record-item .record-header {
+    border-bottom-color: #444;
+}
+
+body.night-mode .record-item .record-type {
+    color: #e0e0e0;
+}
+
+body.night-mode .record-item .record-datetime {
+    color: #999;
+}
+
+body.night-mode .record-item .record-details div {
+    color: #b0b0b0;
+}
+
+body.night-mode .record-item .record-details strong {
+    color: #e0e0e0;
+}
+
+body.night-mode .no-records {
+    color: #666;
+}
+
+body.night-mode .modal {
+    background: #2d2d2d;
+    color: #e0e0e0;
+}
+
+body.night-mode .modal h3 {
+    color: #e0e0e0;
+}
+
+body.night-mode .modal p {
+    color: #b0b0b0;
+}
+
+body.night-mode .modal .record-details {
+    background: #1a1a1a;
+}
+
+body.night-mode .modal .record-details div {
+    color: #b0b0b0;
+}
+
+body.night-mode .modal-buttons .btn-no {
+    background: #444;
+    color: #e0e0e0;
+}
+
+body.night-mode .modal-buttons .btn-no:hover {
+    background: #555;
+}
+
+body.night-mode .btn-report {
+    background: #2d2d2d;
+    color: #e0e0e0;
+    border-color: #e0e0e0;
+}
+
+body.night-mode .btn-report:hover {
+    background: #e0e0e0;
+    color: #1a1a1a;
+}
+
+body.night-mode .report-count {
+    background: #1a1a1a;
+    color: #b0b0b0;
+}
+
+body.night-mode .report-results {
+    border-color: #444;
+}
+
+body.night-mode .date-range-inputs input {
+    background: #1a1a1a;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+.night-mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.night-mode-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
 }
